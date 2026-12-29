@@ -1,0 +1,425 @@
+/*
+ * Tela de conferência: painel dividido (PDF à esquerda, dados à direita),
+ * indicadores clicáveis, tabela editável, selos de status e ações.
+ */
+
+/* --- Painel dividido ------------------------------------------------------ */
+
+.painel-conferencia {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: calc(100vh - 88px);
+}
+
+@media (min-width: 1024px) {
+  .painel-conferencia {
+    flex-direction: row;
+  }
+}
+
+.painel-pdf {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 40vh;
+  overflow: hidden;
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: 16px;
+}
+
+@media (min-width: 1024px) {
+  .painel-pdf {
+    max-width: 46%;
+  }
+}
+
+.painel-pdf__cabecalho {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+.painel-pdf__cabecalho .botao {
+  padding: 4px 12px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.painel-pdf__nome {
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.painel-pdf__visualizador {
+  flex: 1;
+  width: 100%;
+  border: none;
+}
+
+.painel-dados {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 12px;
+  overflow: hidden;
+}
+
+.painel-dados__tabela {
+  flex: 1;
+  overflow: auto;
+}
+
+/* --- Indicadores (resumo + filtro) ---------------------------------------- */
+
+.indicadores {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+@media (min-width: 640px) {
+  .indicadores {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
+
+.indicador {
+  padding: 8px 12px;
+  text-align: left;
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  transition: box-shadow 0.15s ease;
+}
+
+.indicador:hover {
+  box-shadow: var(--sombra);
+}
+
+.indicador--ativo {
+  border-color: var(--cor-primaria);
+  outline: 2px solid #bfdbfe;
+}
+
+.indicador__valor {
+  display: block;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.indicador__rotulo {
+  font-size: 12px;
+  color: var(--cor-texto-suave);
+}
+
+.indicador--pendente {
+  background: var(--cor-alerta-clara);
+}
+.indicador--pendente .indicador__valor {
+  color: var(--cor-alerta);
+}
+
+.indicador--inconsistente {
+  background: var(--cor-erro-clara);
+}
+.indicador--inconsistente .indicador__valor {
+  color: var(--cor-erro);
+}
+
+.indicador--aprovado {
+  background: var(--cor-sucesso-clara);
+}
+.indicador--aprovado .indicador__valor {
+  color: var(--cor-sucesso);
+}
+
+.indicador--rejeitado .indicador__valor {
+  color: var(--cor-texto-fraca);
+}
+
+/* --- Abas de página (conferência página a página) --------------------------- */
+
+.abas-pagina {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.aba-pagina {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: 999px;
+  color: var(--cor-texto-suave);
+  font-size: 13px;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.aba-pagina:hover {
+  border-color: var(--cor-primaria);
+  color: var(--cor-texto);
+}
+
+.aba-pagina--ativa {
+  background: var(--cor-primaria);
+  border-color: var(--cor-primaria);
+  color: #ffffff;
+  font-weight: 500;
+}
+
+.aba-pagina__pendencia {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--cor-alerta-clara);
+  color: var(--cor-alerta);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.aba-pagina--ativa .aba-pagina__pendencia {
+  background: rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+}
+
+/* --- Barra de ações -------------------------------------------------------- */
+
+.barra-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.barra-acoes__erro {
+  color: var(--cor-erro);
+  font-size: 14px;
+}
+
+/* --- Tabela de registros ---------------------------------------------------- */
+
+.tabela-container {
+  overflow: auto;
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+}
+
+.tabela-vazia {
+  padding: 32px;
+  text-align: center;
+  background: var(--cor-superficie);
+  border-radius: var(--raio);
+  color: var(--cor-texto-suave);
+  font-size: 14px;
+}
+
+.tabela-registros {
+  width: 100%;
+  min-width: 760px;
+  border-collapse: collapse;
+  font-size: 14px;
+  text-align: left;
+}
+
+.tabela-registros thead {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: #f8fafc;
+}
+
+.tabela-registros th {
+  padding: 8px 12px;
+  color: var(--cor-texto-suave);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.tabela-registros th.coluna-preco {
+  text-align: right;
+}
+
+.linha-registro {
+  vertical-align: top;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+/* Destaque visual dos inconsistentes: o revisor enxerga de longe. */
+.linha-registro--inconsistente {
+  background: rgba(254, 242, 242, 0.6);
+  border-left: 4px solid var(--cor-erro-borda);
+}
+
+.linha-registro--aprovado {
+  background: rgba(236, 253, 245, 0.4);
+}
+
+.linha-registro--rejeitado {
+  opacity: 0.5;
+}
+
+.celula {
+  padding: 6px 8px;
+}
+
+.celula--codigo {
+  width: 96px;
+}
+.celula--produto {
+  min-width: 176px;
+}
+.celula--variacao {
+  min-width: 144px;
+}
+.celula--grade {
+  width: 88px;
+}
+.celula--preco {
+  width: 112px;
+}
+.celula--origem {
+  width: 64px;
+  text-align: center;
+}
+.celula--status {
+  width: 112px;
+}
+.celula--acoes {
+  width: 96px;
+}
+
+.celula__aviso {
+  padding: 0 6px;
+  color: var(--cor-erro);
+  font-size: 11px;
+}
+
+.celula__preco-original {
+  padding: 0 6px;
+  color: var(--cor-texto-suave);
+  font-size: 11px;
+  text-decoration: line-through;
+}
+
+.celula__metodo {
+  color: var(--cor-texto-fraca);
+  font-size: 10px;
+}
+
+/* --- Campos editáveis -------------------------------------------------------- */
+
+.campo-editavel {
+  width: 100%;
+  padding: 4px 6px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+.campo-editavel:hover {
+  border-color: var(--cor-borda);
+}
+
+.campo-editavel:focus {
+  outline: none;
+  border-color: var(--cor-primaria);
+  background: var(--cor-superficie);
+}
+
+.campo-editavel--numerico {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* --- Selos de status e tipo ---------------------------------------------------- */
+
+.selo {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.selo--pendente {
+  background: var(--cor-alerta-clara);
+  color: var(--cor-alerta);
+}
+
+.selo--inconsistente {
+  background: var(--cor-erro-clara);
+  color: var(--cor-erro);
+}
+
+.selo--aprovado {
+  background: var(--cor-sucesso-clara);
+  color: var(--cor-sucesso);
+}
+
+.selo--rejeitado {
+  background: var(--cor-fundo);
+  color: var(--cor-texto-suave);
+}
+
+.selo--promocao {
+  margin-left: 6px;
+  border-radius: 4px;
+  background: var(--cor-promocao-clara);
+  color: var(--cor-promocao);
+}
+
+/* --- Observações e ações por registro --------------------------------------------- */
+
+.observacoes {
+  margin-top: 4px;
+  padding-left: 16px;
+  color: var(--cor-texto-suave);
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.observacoes li + li {
+  margin-top: 2px;
+}
+
+.botao-pagina {
+  padding: 2px 6px;
+  background: transparent;
+  border: none;
+  border-radius: 4px;
+  color: var(--cor-primaria);
+  font-size: 14px;
+}
+
+.botao-pagina:hover {
+  background: var(--cor-primaria-clara);
+}
+
+.acoes-registro {
+  display: flex;
+  gap: 4px;
+}
+
+.acoes-registro .botao {
+  padding: 4px 8px;
+  font-size: 12px;
+}

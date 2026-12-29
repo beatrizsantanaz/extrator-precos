@@ -1,0 +1,72 @@
+/* Tela de upload: área de arrastar e soltar e mensagens de validação. */
+
+.upload-container {
+  width: 100%;
+  max-width: 576px;
+  margin: 0 auto;
+}
+
+.area-upload {
+  padding: 40px;
+  text-align: center;
+  background: var(--cor-superficie);
+  border: 2px dashed var(--cor-borda);
+  border-radius: 16px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.area-upload:hover {
+  border-color: var(--cor-primaria);
+  background: #fafbfc;
+}
+
+.area-upload--arrastando {
+  border-color: var(--cor-primaria);
+  background: var(--cor-primaria-clara);
+}
+
+.area-upload--desabilitada {
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+.area-upload__icone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  background: var(--cor-primaria-clara);
+  font-size: 24px;
+}
+
+.area-upload__titulo {
+  font-weight: 500;
+}
+
+.area-upload__dica {
+  margin-top: 4px;
+  font-size: 14px;
+  color: var(--cor-texto-suave);
+}
+
+.area-upload__link {
+  color: var(--cor-primaria);
+  font-weight: 500;
+}
+
+.area-upload__input {
+  display: none;
+}
+
+.upload-erro {
+  margin-top: 12px;
+  padding: 8px 16px;
+  border-radius: var(--raio-pequeno);
+  background: var(--cor-erro-clara);
+  color: var(--cor-erro);
+  font-size: 14px;
+}

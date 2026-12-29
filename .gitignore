@@ -1,0 +1,33 @@
+﻿# Node
+node_modules/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+
+# Next.js
+.next/
+out/
+.vercel/
+
+# Build outputs
+build/
+dist/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Misc
+coverage/
+*.local
+*.log
+
+# Segredos: apenas o .env.example é versionado
+.env
+
+# Cache dos modelos de idioma do Tesseract (baixados na primeira execução)
+.cache-tesseract/

@@ -1,0 +1,79 @@
+/* Tela de processamento: linha do tempo das etapas do pipeline. */
+
+.cartao-etapas {
+  width: 100%;
+  max-width: 576px;
+  margin: 0 auto;
+  padding: 24px;
+  background: var(--cor-superficie);
+  border-radius: 16px;
+  box-shadow: var(--sombra);
+}
+
+.cartao-etapas__titulo {
+  margin-bottom: 16px;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.lista-etapas {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.etapa {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 14px;
+}
+
+.etapa--concluida .etapa__texto {
+  color: var(--cor-texto-suave);
+}
+
+.etapa--atual .etapa__texto {
+  font-weight: 500;
+}
+
+.etapa__check {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  margin-top: 3px;
+  border-radius: 50%;
+  background: var(--cor-sucesso-clara);
+  color: var(--cor-sucesso);
+  font-size: 10px;
+}
+
+.etapa__spinner {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  margin-top: 3px;
+  border: 2px solid var(--cor-primaria);
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: girar 0.8s linear infinite;
+}
+
+@keyframes girar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.cartao-etapas__resumo {
+  margin-top: 16px;
+  padding: 8px 12px;
+  border-radius: var(--raio-pequeno);
+  background: var(--cor-fundo);
+  color: var(--cor-texto-suave);
+  font-size: 12px;
+}

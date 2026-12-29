@@ -1,0 +1,155 @@
+/*
+ * Estilos globais: variáveis de design, reset básico, cabeçalho da aplicação
+ * e elementos reutilizados (botões, alertas). Estilos específicos de cada
+ * tela ficam em upload.css, processamento.css e conferencia.css.
+ */
+
+:root {
+  /* Paleta neutra e profissional para ferramenta interna */
+  --cor-fundo: #f1f5f9;
+  --cor-superficie: #ffffff;
+  --cor-borda: #e2e8f0;
+  --cor-texto: #1e293b;
+  --cor-texto-suave: #64748b;
+  --cor-texto-fraca: #94a3b8;
+
+  --cor-primaria: #2563eb;
+  --cor-primaria-escura: #1d4ed8;
+  --cor-primaria-clara: #eff6ff;
+
+  --cor-sucesso: #059669;
+  --cor-sucesso-escura: #047857;
+  --cor-sucesso-clara: #ecfdf5;
+
+  --cor-alerta: #b45309;
+  --cor-alerta-clara: #fffbeb;
+
+  --cor-erro: #b91c1c;
+  --cor-erro-clara: #fef2f2;
+  --cor-erro-borda: #f87171;
+
+  --cor-promocao: #7c3aed;
+  --cor-promocao-clara: #f5f3ff;
+
+  --raio: 12px;
+  --raio-pequeno: 6px;
+  --sombra: 0 1px 3px rgba(15, 23, 42, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+  -webkit-font-smoothing: antialiased;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+input {
+  font: inherit;
+}
+
+/* --- Estrutura da página ------------------------------------------------ */
+
+.pagina {
+  min-height: 100vh;
+  padding: 16px 24px;
+}
+
+.cabecalho-app {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.cabecalho-app__icone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: var(--raio);
+  background: var(--cor-primaria);
+  font-size: 18px;
+}
+
+.cabecalho-app__titulo {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.cabecalho-app__subtitulo {
+  font-size: 12px;
+  color: var(--cor-texto-suave);
+}
+
+.conteudo-central {
+  margin-top: 64px;
+}
+
+/* --- Botões -------------------------------------------------------------- */
+
+.botao {
+  border: none;
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  transition: background-color 0.15s ease, opacity 0.15s ease;
+}
+
+.botao:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.botao--primario {
+  background: var(--cor-primaria);
+  color: #ffffff;
+}
+.botao--primario:hover:not(:disabled) {
+  background: var(--cor-primaria-escura);
+}
+
+.botao--aprovar {
+  background: var(--cor-sucesso);
+  color: #ffffff;
+}
+.botao--aprovar:hover:not(:disabled) {
+  background: var(--cor-sucesso-escura);
+}
+
+.botao--contorno {
+  background: transparent;
+  border: 1px solid var(--cor-borda);
+  color: var(--cor-texto-suave);
+}
+.botao--contorno:hover:not(:disabled) {
+  background: var(--cor-fundo);
+}
+
+/* --- Alertas ------------------------------------------------------------- */
+
+.alerta-erro {
+  max-width: 576px;
+  margin: 16px auto 0;
+  padding: 12px 16px;
+  border: 1px solid var(--cor-erro-borda);
+  border-radius: var(--raio);
+  background: var(--cor-erro-clara);
+  color: var(--cor-erro);
+  font-size: 14px;
+}
